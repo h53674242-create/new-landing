@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GrowthMaxxing | User Acquisition on Autopilot</title>
+  <meta name="description" content="AI agents that capture attention, drive traffic, and acquire users across social, on complete autopilot.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #FAFAF8;
+      --bg-white: #FFFFFF;
+      --bg-warm: #F3F2EE;
+      --bg-dark: #151515;
+      --bg-code: #1C1C1C;
+      --text: #1A1A1A;
+      --text-secondary: #555555;
+      --text-tertiary: #999999;
+      --accent: #1A7F44;
+      --accent-light: #E8F5ED;
+      --blue: #2563EB;
+      --purple: #7C3AED;
+      --orange: #DC6B20;
+      --red: #DC2626;
+      --border: #E5E4E0;
+      --border-hover: #D1D0CB;
+      --radius: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 20px rgba(0,0,0,0.06);
+      --shadow-lg: 0 16px 48px rgba(0,0,0,0.08);
+      --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ---- NAV ---- */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 14px 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      backdrop-filter: blur(16px);
+      background: rgba(250, 250, 248, 0.88);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--font-sans); font-weight: 800; font-size: 1.1rem;
+      color: var(--text); text-decoration: none;
+      display: flex; align-items: center; gap: 9px; cursor: pointer;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-mark {
+      width: 26px; height: 26px; border-radius: 6px;
+      background: var(--accent); display: flex; align-items: center; justify-content: center;
+    }
+
+    .logo-mark svg { width: 14px; height: 14px; }
+
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+
+    .nav-links a {
+      color: var(--text-secondary); text-decoration: none; font-size: 0.88rem;
+      font-weight: 500; transition: color 150ms; cursor: pointer;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      background: var(--text) !important; color: white !important;
+      padding: 9px 22px !important; border-radius: 8px;
+      font-weight: 600 !important; transition: opacity 150ms !important;
+    }
+
+    .nav-cta:hover { opacity: 0.8; color: white !important; }
+
+    /* ---- HERO ---- */
+    .hero {
+      padding: 140px 40px 100px;
+      max-width: 1160px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1.15fr;
+      gap: 64px; align-items: center;
+    }
+
+    .hero-left { position: relative; z-index: 1; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 14px; border-radius: 100px;
+      border: 1px solid var(--border);
+      background: var(--bg-white);
+      color: var(--accent); font-size: 0.78rem; font-weight: 600;
+      margin-bottom: 28px; box-shadow: var(--shadow-sm);
+    }
+
+    .hero-badge .dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 4.5vw, 3.6rem);
+      font-weight: 800; line-height: 1.08;
+      letter-spacing: -0.04em; margin-bottom: 22px;
+    }
+
+    .hero h1 em {
+      font-family: var(--font-serif); font-weight: 500;
+      font-style: italic; color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 1.2rem; color: var(--text-secondary);
+      line-height: 1.55; margin-bottom: 34px; max-width: 440px;
+    }
+
+    .signup-form { display: flex; gap: 10px; max-width: 400px; }
+
+    .signup-form input {
+      flex: 1; padding: 14px 16px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg-white);
+      color: var(--text); font-family: var(--font-sans); font-size: 0.95rem;
+      outline: none; transition: border-color 150ms, box-shadow 150ms;
+    }
+
+    .signup-form input::placeholder { color: var(--text-tertiary); }
+    .signup-form input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+
+    .btn-primary {
+      padding: 14px 28px; border: none; border-radius: 8px;
+      background: var(--text); color: white;
+      font-family: var(--font-sans); font-weight: 700; font-size: 0.95rem;
+      cursor: pointer; transition: opacity 150ms; white-space: nowrap;
+    }
+
+    .btn-primary:hover { opacity: 0.8; }
+
+    .signup-note { margin-top: 14px; font-size: 0.8rem; color: var(--text-tertiary); }
+
+    .signup-success {
+      display: none; align-items: center; gap: 10px;
+      padding: 14px 24px; background: var(--accent-light);
+      border: 1px solid var(--accent); border-radius: 8px;
+      color: var(--accent); font-weight: 600; font-size: 0.95rem;
+    }
+
+    .signup-success svg { width: 18px; height: 18px; stroke: var(--accent); fill: none; stroke-width: 2.5; }
+
+    /* ---- TERMINAL ---- */
+    .terminal {
+      background: var(--bg-code); border-radius: var(--radius-lg);
+      overflow: hidden; box-shadow: var(--shadow-lg);
+    }
+
+    .terminal-bar {
+      display: flex; align-items: center; gap: 7px;
+      padding: 11px 16px; border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .td { width: 10px; height: 10px; border-radius: 50%; }
+    .td.r { background: #FF5F57; } .td.y { background: #FEBC2E; } .td.g { background: #28C840; }
+
+    .terminal-title {
+      flex: 1; text-align: center;
+      font-family: var(--font-mono); font-size: 0.68rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .terminal-body {
+      padding: 18px 20px;
+      font-family: var(--font-mono); font-size: 0.76rem; line-height: 1.9;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .t-line { display: flex; align-items: flex-start; gap: 8px; }
+    .t-time { color: rgba(255,255,255,0.2); white-space: nowrap; min-width: 48px; }
+
+    .t-agent {
+      padding: 1px 7px; border-radius: 3px; font-size: 0.65rem;
+      font-weight: 600; white-space: nowrap;
+    }
+
+    .t-agent.scout { background: rgba(37,99,235,0.2); color: #60A5FA; }
+    .t-agent.creator { background: rgba(124,58,237,0.2); color: #A78BFA; }
+    .t-agent.poster { background: rgba(26,127,68,0.2); color: #4ADE80; }
+    .t-agent.analytics { background: rgba(220,107,32,0.2); color: #FB923C; }
+
+    .t-msg .hl { color: rgba(255,255,255,0.85); font-weight: 500; }
+    .t-msg .green { color: #4ADE80; }
+    .t-msg .orange { color: #FB923C; }
+
+    .t-status { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.06); }
+
+    .t-status-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; }
+    .t-status-label { color: rgba(255,255,255,0.25); font-size: 0.68rem; }
+    .t-bar-wrap { width: 72px; height: 4px; background: rgba(255,255,255,0.06); border-radius: 2px; overflow: hidden; margin-left: 10px; }
+    .t-bar { height: 100%; border-radius: 2px; }
+    .t-status-group { display: flex; align-items: center; gap: 8px; }
+    .t-status-value { font-weight: 600; font-size: 0.72rem; }
+
+    .typing-cursor {
+      display: inline-block; width: 2px; height: 12px;
+      background: #4ADE80; margin-left: 2px;
+      animation: blink 1s step-end infinite; vertical-align: middle;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ---- TRUST STRIP (horizontal, different from other sections) ---- */
+    .trust-strip {
+      padding: 40px 40px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-white);
+    }
+
+    .trust-strip-inner {
+      max-width: 1160px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: center;
+      gap: 48px; flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.88rem; color: var(--text-secondary); font-weight: 500;
+    }
+
+    .trust-icon {
+      width: 32px; height: 32px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .trust-icon svg { width: 18px; height: 18px; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ---- CENTERED STATEMENT (no eyebrow, big centered text) ---- */
+    .statement {
+      padding: 120px 40px;
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .statement h2 {
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 800; letter-spacing: -0.035em;
+      line-height: 1.12; margin-bottom: 20px;
+    }
+
+    .statement h2 em {
+      font-family: var(--font-serif); font-weight: 500;
+      font-style: italic; color: var(--accent);
+    }
+
+    .statement p {
+      font-size: 1.15rem; color: var(--text-secondary);
+      line-height: 1.6; max-width: 540px; margin: 0 auto;
+    }
+
+    /* ---- PIPELINE (horizontal visual, no eyebrow) ---- */
+    .pipeline-section {
+      padding: 0 40px 120px;
+      max-width: 1160px; margin: 0 auto;
+    }
+
+    .pipeline {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 0; position: relative;
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .pipe-step {
+      padding: 40px 32px;
+      position: relative;
+      border-right: 1px solid var(--border);
+    }
+
+    .pipe-step:last-child { border-right: none; }
+
+    .pipe-number {
+      font-family: var(--font-mono); font-size: 0.7rem;
+      font-weight: 500; color: var(--text-tertiary);
+      margin-bottom: 20px; text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .pipe-icon-wrap {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .pipe-icon-wrap svg { width: 24px; height: 24px; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    .pipe-step:nth-child(1) .pipe-icon-wrap { background: var(--bg-warm); }
+    .pipe-step:nth-child(1) .pipe-icon-wrap svg { stroke: var(--text-secondary); }
+    .pipe-step:nth-child(2) .pipe-icon-wrap { background: var(--bg-warm); }
+    .pipe-step:nth-child(2) .pipe-icon-wrap svg { stroke: var(--text-secondary); }
+    .pipe-step:nth-child(3) .pipe-icon-wrap { background: var(--accent-light); }
+    .pipe-step:nth-child(3) .pipe-icon-wrap svg { stroke: var(--accent); }
+
+    .pipe-step h3 {
+      font-size: 1.15rem; font-weight: 700;
+      margin-bottom: 8px; letter-spacing: -0.01em;
+    }
+
+    .pipe-step p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.55; }
+
+    .pipe-tag {
+      display: inline-block; margin-top: 16px;
+      padding: 4px 10px; border-radius: 5px;
+      font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500;
+      background: var(--bg-warm); color: var(--text-secondary);
+    }
+
+    /* ---- ALTERNATING FEATURE ROWS (not a grid, each one different) ---- */
+    .feature-row {
+      padding: 100px 40px;
+      max-width: 1160px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .feature-row.reverse .feature-visual { order: -1; }
+
+    .feature-text h3 {
+      font-size: clamp(1.6rem, 2.5vw, 2rem);
+      font-weight: 800; letter-spacing: -0.03em;
+      margin-bottom: 14px; line-height: 1.15;
+    }
+
+    .feature-text h3 em {
+      font-family: var(--font-serif); font-weight: 500;
+      font-style: italic; color: var(--accent);
+    }
+
+    .feature-text p {
+      font-size: 1.05rem; color: var(--text-secondary);
+      line-height: 1.6; margin-bottom: 16px;
+    }
+
+    .feature-visual {
+      background: var(--bg-warm);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      min-height: 280px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    /* mini visuals inside feature cards */
+    .mini-accounts { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+
+    .mini-acct {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 14px; background: var(--bg-white);
+      border-radius: 10px; border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mini-acct-avatar {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem; font-weight: 700; color: white;
+    }
+
+    .mini-acct-name { font-family: var(--font-mono); color: var(--text-secondary); flex: 1; font-size: 0.82rem; }
+    .mini-acct-views { font-family: var(--font-mono); font-weight: 600; font-size: 0.82rem; }
+
+    .mini-acct-bar { flex: 1; height: 6px; background: var(--bg-warm); border-radius: 3px; overflow: hidden; margin: 0 8px; }
+    .mini-acct-fill { height: 100%; border-radius: 3px; }
+
+    .mini-bars { display: flex; align-items: flex-end; gap: 6px; height: 160px; width: 100%; }
+    .mini-bar { flex: 1; border-radius: 4px 4px 0 0; }
+
+    .mini-heal { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+
+    .mini-heal-row {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-mono); font-size: 0.78rem;
+      padding: 10px 14px; background: var(--bg-white);
+      border-radius: 10px; border: 1px solid var(--border);
+    }
+
+    .mini-heal-status { font-weight: 600; font-size: 1rem; }
+
+    .mini-timeline { display: flex; flex-direction: column; gap: 0; width: 100%; }
+
+    .mini-tl-item {
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-white);
+      font-size: 0.82rem;
+    }
+
+    .mini-tl-item:first-child { border-radius: 10px 10px 0 0; }
+    .mini-tl-item:last-child { border-radius: 0 0 10px 10px; border-bottom: none; }
+
+    .mini-tl-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .mini-tl-time { font-family: var(--font-mono); color: var(--text-tertiary); min-width: 56px; font-size: 0.75rem; }
+    .mini-tl-text { color: var(--text-secondary); }
+    .mini-tl-status { margin-left: auto; font-family: var(--font-mono); font-weight: 600; font-size: 0.78rem; }
+
+    /* ---- DIVIDER ---- */
+    .section-divider {
+      max-width: 1160px; margin: 0 auto;
+      height: 1px; background: var(--border);
+    }
+
+    /* ---- COMPARISON (like withclaw's "build it yourself" section) ---- */
+    .compare-section {
+      padding: 120px 40px;
+      max-width: 1160px; margin: 0 auto;
+      text-align: center;
+    }
+
+    .compare-section h2 {
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 800; letter-spacing: -0.035em;
+      margin-bottom: 14px; line-height: 1.12;
+    }
+
+    .compare-section h2 em {
+      font-family: var(--font-serif); font-weight: 500;
+      font-style: italic; color: var(--accent);
+    }
+
+    .compare-section > p {
+      font-size: 1.1rem; color: var(--text-secondary);
+      margin-bottom: 48px;
+    }
+
+    .compare-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 24px; text-align: left;
+    }
+
+    .compare-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .compare-card-header {
+      padding: 24px 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .compare-card-header .label {
+      font-size: 0.72rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--text-tertiary); margin-bottom: 6px;
+    }
+
+    .compare-card-header h3 {
+      font-size: 1.2rem; font-weight: 700;
+    }
+
+    .compare-card-body { padding: 24px 28px; }
+
+    .compare-card.diy {
+      background: var(--bg-white);
+    }
+
+    .compare-card.gm {
+      background: var(--accent-light);
+      border-color: #C6E6D0;
+    }
+
+    .compare-card.gm .compare-card-header { border-color: #C6E6D0; }
+    .compare-card.gm .compare-card-header .label { color: var(--accent); }
+
+    .compare-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .compare-card.gm .compare-item { border-color: #C6E6D0; }
+
+    .compare-item:last-child { border-bottom: none; }
+
+    .compare-item .task { color: var(--text-secondary); }
+    .compare-card.gm .compare-item .task { color: rgba(255,255,255,0.6); }
+
+    .compare-item .time {
+      font-family: var(--font-mono); font-size: 0.82rem;
+      font-weight: 500; color: var(--text-tertiary);
+    }
+
+    .compare-card.gm .compare-item .task { color: var(--text-secondary); }
+    .compare-card.gm .compare-item .time { color: var(--accent); font-weight: 600; }
+
+    .compare-total {
+      margin-top: 16px; padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: baseline;
+    }
+
+    .compare-card.gm .compare-total { border-color: #C6E6D0; }
+
+    .compare-total .label { font-weight: 600; font-size: 0.85rem; }
+    .compare-card.gm .compare-total .label { color: var(--text-secondary); }
+
+    .compare-total .value {
+      font-family: var(--font-mono); font-size: 1.4rem; font-weight: 700;
+    }
+
+    .compare-card.gm .compare-total .value { color: var(--accent); }
+
+    .compare-subtext {
+      margin-top: 8px; font-size: 0.78rem;
+      color: var(--text-tertiary); font-style: italic;
+    }
+
+    .compare-card.gm .compare-subtext { color: var(--text-tertiary); }
+
+    /* ---- STATS INLINE (not cards, just big numbers in a row) ---- */
+    .stats-strip {
+      padding: 80px 40px;
+      background: var(--bg-warm);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stats-strip-inner {
+      max-width: 1160px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .stats-strip-text { max-width: 380px; }
+
+    .stats-strip-text h2 {
+      font-size: 1.8rem; font-weight: 800;
+      letter-spacing: -0.03em; margin-bottom: 10px;
+    }
+
+    .stats-strip-text p {
+      font-size: 1rem; color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .stats-numbers {
+      display: flex; gap: 56px;
+    }
+
+    .stat-item { text-align: center; }
+
+    .stat-number {
+      font-family: var(--font-mono); font-size: 2.6rem;
+      font-weight: 700; letter-spacing: -0.02em;
+    }
+
+    .stat-label {
+      font-size: 0.82rem; color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .stat-sub {
+      font-family: var(--font-mono); font-size: 0.72rem;
+      color: var(--text-tertiary); margin-top: 2px;
+    }
+
+    /* ---- CTA ---- */
+    .cta-section {
+      padding: 120px 40px; text-align: center;
+    }
+
+    .cta-section h2 {
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 800; letter-spacing: -0.035em;
+      margin-bottom: 14px; line-height: 1.12;
+    }
+
+    .cta-section h2 em {
+      font-family: var(--font-serif); font-weight: 500;
+      font-style: italic; color: var(--accent);
+    }
+
+    .cta-section > p {
+      font-size: 1.12rem; color: var(--text-secondary);
+      margin-bottom: 36px;
+    }
+
+    .cta-section .signup-form { justify-content: center; max-width: 440px; margin: 0 auto; }
+
+    /* ---- FOOTER ---- */
+    footer {
+      padding: 40px; max-width: 1160px; margin: 0 auto;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .footer-left { font-size: 0.82rem; color: var(--text-tertiary); }
+    .footer-left a { color: var(--text-secondary); text-decoration: none; font-weight: 600; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { color: var(--text-tertiary); text-decoration: none; font-size: 0.82rem; transition: color 150ms; cursor: pointer; }
+    .footer-links a:hover { color: var(--text-secondary); }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 768px) {
+      nav { padding: 12px 20px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 120px 20px 60px; gap: 36px; }
+      .signup-form { flex-direction: column; }
+      .signup-form input, .btn-primary { width: 100%; }
+      .pipeline { grid-template-columns: 1fr; }
+      .pipe-step { border-right: none; border-bottom: 1px solid var(--border); }
+      .pipe-step:last-child { border-bottom: none; }
+      .feature-row { grid-template-columns: 1fr; gap: 32px; }
+      .feature-row.reverse .feature-visual { order: 0; }
+      .compare-grid { grid-template-columns: 1fr; }
+      .stats-strip-inner { flex-direction: column; gap: 40px; text-align: center; }
+      .stats-numbers { gap: 32px; }
+      .statement { padding: 80px 20px; }
+      footer { flex-direction: column; text-align: center; gap: 12px; }
+    }
+
+    /* ---- ANIMATIONS ---- */
+    .fade-up {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up { opacity: 1; transform: none; transition: none; }
+      .typing-cursor, .dot { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M7 13l3 3 7-7" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      growthmaxxing
+    </a>
+    <div class="nav-links">
+      <a href="#how">How It Works</a>
+      <a href="#features">Features</a>
+      <a href="#compare">Compare</a>
+      <a href="#beta" class="nav-cta">Join Beta</a>
+    </div>
+  </nav>
+
+  <!-- HERO (split layout with terminal) -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-badge fade-up">
+        <span class="dot"></span>
+        Now accepting beta users
+      </div>
+      <h1 class="fade-up">
+        User acquisition<br>on <em>autopilot.</em>
+      </h1>
+      <p class="hero-sub fade-up">
+        Features don't win anymore. Attention does. AI agents that capture it, drive traffic, and convert users while you build.
+      </p>
+      <form class="signup-form fade-up" id="heroForm" onsubmit="handleSignup(event, this)">
+        <input type="email" placeholder="your@email.com" required aria-label="Email address">
+        <button type="submit" class="btn-primary">Get Early Access</button>
+      </form>
+      <div class="signup-success" id="heroSuccess">
+        <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+        You're on the list.
+      </div>
+      <p class="signup-note fade-up">Free beta. No credit card.</p>
+    </div>
+
+    <div class="hero-right fade-up">
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span class="td r"></span><span class="td y"></span><span class="td g"></span>
+          <span class="terminal-title">growthmaxxing · agent pipeline</span>
+        </div>
+        <div class="terminal-body">
+          <div class="t-line"><span class="t-time">8:00a</span><span class="t-agent scout">SCOUT</span><span class="t-msg">Scanning TikTok trends in <span class="hl">tech/startup</span>...</span></div>
+          <div class="t-line"><span class="t-time">8:01a</span><span class="t-agent scout">SCOUT</span><span class="t-msg">Found <span class="green">14 trending</span> videos, avg 240K views</span></div>
+          <div class="t-line"><span class="t-time">8:02a</span><span class="t-agent creator">CREATE</span><span class="t-msg">Remixing <span class="hl">12 unique</span> videos with hooks</span></div>
+          <div class="t-line"><span class="t-time">8:04a</span><span class="t-agent poster">POST</span><span class="t-msg">Publishing to <span class="hl">12 accounts</span>, batch 1/3</span></div>
+          <div class="t-line"><span class="t-time">8:05a</span><span class="t-agent poster">POST</span><span class="t-msg"><span class="green">12/12 posted</span>, next batch 12:00p</span></div>
+          <div class="t-line"><span class="t-time">8:06a</span><span class="t-agent analytics">STATS</span><span class="t-msg">Fleet: <span class="green">+8,358 impressions</span> / <span class="orange">247 site visits</span><span class="typing-cursor"></span></span></div>
+          <div class="t-status">
+            <div class="t-status-row">
+              <span class="t-status-label">Accounts</span>
+              <div class="t-status-group">
+                <div class="t-bar-wrap"><div class="t-bar" style="width:100%; background:#4ADE80;"></div></div>
+                <span class="t-status-value" style="color:#4ADE80;">12/12</span>
+              </div>
+            </div>
+            <div class="t-status-row">
+              <span class="t-status-label">Today</span>
+              <div class="t-status-group">
+                <div class="t-bar-wrap"><div class="t-bar" style="width:33%; background:#60A5FA;"></div></div>
+                <span class="t-status-value" style="color:#60A5FA;">12/36</span>
+              </div>
+            </div>
+            <div class="t-status-row">
+              <span class="t-status-label">Health</span>
+              <div class="t-status-group">
+                <div class="t-bar-wrap"><div class="t-bar" style="width:100%; background:#4ADE80;"></div></div>
+                <span class="t-status-value" style="color:#4ADE80;">Healthy</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP (horizontal badges, not cards) -->
+  <div class="trust-strip fade-up">
+    <div class="trust-strip-inner">
+      <div class="trust-item">
+        <div class="trust-icon" style="background: var(--accent-light);">
+          <svg viewBox="0 0 24 24" stroke="var(--accent)"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        36 posts/day across all accounts
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon" style="background: var(--accent-light);">
+          <svg viewBox="0 0 24 24" stroke="var(--accent)"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        Self-healing pipeline
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon" style="background: var(--accent-light);">
+          <svg viewBox="0 0 24 24" stroke="var(--accent)"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        Real-time analytics to Slack
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon" style="background: var(--accent-light);">
+          <svg viewBox="0 0 24 24" stroke="var(--accent)"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        Works while you sleep
+      </div>
+    </div>
+  </div>
+
+  <!-- BIG STATEMENT (centered, no eyebrow) -->
+  <div class="statement fade-up" id="how">
+    <h2>From invisible to<br><em>everywhere.</em></h2>
+    <p>Connect your accounts. Agents put you in front of the right users at the right time, every single day.</p>
+  </div>
+
+  <!-- PIPELINE (contained card, not floating) -->
+  <div class="pipeline-section fade-up">
+    <div class="pipeline">
+      <div class="pipe-step">
+        <div class="pipe-number">Step 01</div>
+        <div class="pipe-icon-wrap">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <h3>Scout finds what's working</h3>
+        <p>Scans your niche for viral formats, winning hooks, and the content your target users already watch.</p>
+        <span class="pipe-tag">~14 sources / scan</span>
+      </div>
+      <div class="pipe-step">
+        <div class="pipe-number">Step 02</div>
+        <div class="pipe-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <h3>Creator builds your presence</h3>
+        <p>Creates unique content that drives traffic to your product. Tailored hooks, CTAs, and formats per account.</p>
+        <span class="pipe-tag">12 unique / batch</span>
+      </div>
+      <div class="pipe-step">
+        <div class="pipe-number">Step 03</div>
+        <div class="pipe-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <h3>Autopilot acquires users</h3>
+        <p>Posts go out daily across every channel. Traffic flows to your site. You focus on building.</p>
+        <span class="pipe-tag">36 posts / day</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURE ROW 1: Fleet (left text, right visual) -->
+  <div class="section-divider"></div>
+
+  <div class="feature-row fade-up" id="features">
+    <div class="feature-text">
+      <h3>Multiple accounts.<br>One <em>product.</em></h3>
+      <p>Surround your target audience across a fleet of accounts. They can't scroll without seeing you. Every account gets unique content, no duplicates, no algo penalties.</p>
+    </div>
+    <div class="feature-visual">
+      <div class="mini-accounts">
+        <div class="mini-acct">
+          <div class="mini-acct-avatar" style="background: var(--accent);">W</div>
+          <span class="mini-acct-name">@withwozz</span>
+          <div class="mini-acct-bar"><div class="mini-acct-fill" style="width:85%; background: var(--accent);"></div></div>
+          <span class="mini-acct-views" style="color: var(--accent);">1,029</span>
+        </div>
+        <div class="mini-acct">
+          <div class="mini-acct-avatar" style="background: #2D9B5A;">L</div>
+          <span class="mini-acct-name">@lizzycodez6</span>
+          <div class="mini-acct-bar"><div class="mini-acct-fill" style="width:62%; background: #2D9B5A;"></div></div>
+          <span class="mini-acct-views" style="color: #2D9B5A;">751</span>
+        </div>
+        <div class="mini-acct">
+          <div class="mini-acct-avatar" style="background: #50B878;">N</div>
+          <span class="mini-acct-name">@novistartup</span>
+          <div class="mini-acct-bar"><div class="mini-acct-fill" style="width:40%; background: #50B878;"></div></div>
+          <span class="mini-acct-views" style="color: #50B878;">304</span>
+        </div>
+        <div class="mini-acct">
+          <div class="mini-acct-avatar" style="background: #7CCCA0;">S</div>
+          <span class="mini-acct-name">@solobuilder7</span>
+          <div class="mini-acct-bar"><div class="mini-acct-fill" style="width:28%; background: #7CCCA0;"></div></div>
+          <span class="mini-acct-views" style="color: #5AAF85;">189</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURE ROW 2: Always-on (reversed: visual left, text right) -->
+  <div class="feature-row reverse fade-up">
+    <div class="feature-text">
+      <h3>Always on.<br><em>Never</em> stops.</h3>
+      <p>Three daily batches at optimal posting times. Your product stays top-of-feed while you ship features. Set it once, it runs every day.</p>
+    </div>
+    <div class="feature-visual">
+      <div class="mini-timeline">
+        <div class="mini-tl-item">
+          <div class="mini-tl-dot" style="background: var(--accent);"></div>
+          <span class="mini-tl-time">8:00a</span>
+          <span class="mini-tl-text">Batch 1 posted</span>
+          <span class="mini-tl-status" style="color: var(--accent);">12/12</span>
+        </div>
+        <div class="mini-tl-item">
+          <div class="mini-tl-dot" style="background: var(--accent);"></div>
+          <span class="mini-tl-time">12:00p</span>
+          <span class="mini-tl-text">Batch 2 posted</span>
+          <span class="mini-tl-status" style="color: var(--accent);">12/12</span>
+        </div>
+        <div class="mini-tl-item">
+          <div class="mini-tl-dot" style="background: var(--text-tertiary);"></div>
+          <span class="mini-tl-time">5:00p</span>
+          <span class="mini-tl-text">Batch 3 posting</span>
+          <span class="mini-tl-status" style="color: var(--text-tertiary);">8/12</span>
+        </div>
+        <div class="mini-tl-item">
+          <div class="mini-tl-dot" style="background: var(--accent);"></div>
+          <span class="mini-tl-time">7:00a</span>
+          <span class="mini-tl-text">Daily report sent to Slack</span>
+          <span class="mini-tl-status" style="color: var(--accent);">✓</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURE ROW 3: Self-healing (left text, right visual) -->
+  <div class="feature-row fade-up">
+    <div class="feature-text">
+      <h3>Posts fail.<br>The system <em>fixes itself.</em></h3>
+      <p>Failed upload? API timeout? The pipeline detects it, grabs fresh content, and retries automatically. Zero gaps in your acquisition funnel.</p>
+    </div>
+    <div class="feature-visual">
+      <div class="mini-heal">
+        <div class="mini-heal-row">
+          <span class="mini-heal-status" style="color: var(--red);">✕</span>
+          <span style="color: var(--text-secondary); flex: 1;">@woz_app failed to post</span>
+          <span style="color: var(--text-tertiary); font-size: 0.75rem;">8:04a</span>
+        </div>
+        <div class="mini-heal-row">
+          <span class="mini-heal-status" style="color: var(--orange);">↻</span>
+          <span style="color: var(--text-secondary); flex: 1;">Auto-heal: finding new source</span>
+          <span style="color: var(--text-tertiary); font-size: 0.75rem;">8:05a</span>
+        </div>
+        <div class="mini-heal-row">
+          <span class="mini-heal-status" style="color: var(--accent);">✓</span>
+          <span style="color: var(--text-secondary); flex: 1;">@woz_app posted successfully</span>
+          <span style="color: var(--accent); font-size: 0.75rem; font-weight: 600;">8:06a</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPARISON SECTION (inspired by withclaw) -->
+  <div class="compare-section fade-up" id="compare">
+    <h2>Hire an agency, or<br><em>let agents do it.</em></h2>
+    <p>Most companies spend $5K+/month on content teams that still miss deadlines.</p>
+
+    <div class="compare-grid">
+      <div class="compare-card diy">
+        <div class="compare-card-header">
+          <div class="label">The old way</div>
+          <h3>Hire a social media team</h3>
+        </div>
+        <div class="compare-card-body">
+          <div class="compare-item"><span class="task">Content strategist</span><span class="time">$3,000/mo</span></div>
+          <div class="compare-item"><span class="task">Video editor</span><span class="time">$2,500/mo</span></div>
+          <div class="compare-item"><span class="task">Social media manager</span><span class="time">$2,000/mo</span></div>
+          <div class="compare-item"><span class="task">Analytics + reporting</span><span class="time">$500/mo</span></div>
+          <div class="compare-item"><span class="task">Scheduling tools</span><span class="time">$200/mo</span></div>
+          <div class="compare-total">
+            <span class="label">Total</span>
+            <span class="value">$8,200/mo</span>
+          </div>
+          <div class="compare-subtext">And they still only post 1-2x per day.</div>
+        </div>
+      </div>
+      <div class="compare-card gm">
+        <div class="compare-card-header">
+          <div class="label">With GrowthMaxxing</div>
+          <h3>Autonomous agents</h3>
+        </div>
+        <div class="compare-card-body">
+          <div class="compare-item"><span class="task">Trend scouting</span><span class="time">Included</span></div>
+          <div class="compare-item"><span class="task">Content creation</span><span class="time">Included</span></div>
+          <div class="compare-item"><span class="task">12+ account management</span><span class="time">Included</span></div>
+          <div class="compare-item"><span class="task">Real-time analytics</span><span class="time">Included</span></div>
+          <div class="compare-item"><span class="task">36 posts/day, every day</span><span class="time">Included</span></div>
+          <div class="compare-total">
+            <span class="label">Total</span>
+            <span class="value">Beta: Free</span>
+          </div>
+          <div class="compare-subtext">Runs 24/7. Never calls in sick.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS (dark strip, inline, different layout) -->
+  <div class="stats-strip fade-up">
+    <div class="stats-strip-inner">
+      <div class="stats-strip-text">
+        <h2>From our own fleet.</h2>
+        <p>We run GrowthMaxxing on our own products. Real numbers from last week.</p>
+      </div>
+      <div class="stats-numbers">
+        <div class="stat-item">
+          <div class="stat-number" style="color: var(--accent);">8.3K</div>
+          <div class="stat-label">Impressions / 24h</div>
+          <div class="stat-sub">+96% day-over-day</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" style="color: var(--text);">36</div>
+          <div class="stat-label">Posts / day</div>
+          <div class="stat-sub">3 batches x 12 accounts</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" style="color: var(--text);">0</div>
+          <div class="stat-label">Hours on marketing</div>
+          <div class="stat-sub">fully autonomous</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <section class="cta-section" id="beta">
+    <h2 class="fade-up">You build the product.<br>We get it <em>seen.</em></h2>
+    <p class="fade-up">Join the beta. Autonomous user acquisition starts here.</p>
+    <form class="signup-form fade-up" id="ctaForm" onsubmit="handleSignup(event, this)">
+      <input type="email" placeholder="your@email.com" required aria-label="Email address">
+      <button type="submit" class="btn-primary">Get Early Access</button>
+    </form>
+    <div class="signup-success" id="ctaSuccess">
+      <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+      You're on the list.
+    </div>
+    <p class="signup-note fade-up" style="margin-top:14px;">Free beta. No credit card.</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-left">&copy; 2026 <a href="https://agentmaxxing.com">AgentMaxxing</a></div>
+    <div class="footer-links">
+      <a href="mailto:hello@growthmaxxing.com">Contact</a>
+      <a href="https://x.com/growthmaxxing">X</a>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 50);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    function handleSignup(e, form) {
+      e.preventDefault();
+      const email = form.querySelector('input').value;
+      const signups = JSON.parse(localStorage.getItem('gm_signups') || '[]');
+      signups.push({ email, ts: new Date().toISOString() });
+      localStorage.setItem('gm_signups', JSON.stringify(signups));
+      form.style.display = 'none';
+      form.nextElementSibling.style.display = 'flex';
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+
+</body>
+</html>
